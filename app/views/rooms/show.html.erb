@@ -1,6 +1,6 @@
 <% content_for :title, "Showing room" %>
 
-<div class="md:w-2/3 w-full">
+<div class="w-full">
   <% if notice.present? %>
     <p
       class="
@@ -10,33 +10,39 @@
     ><%= notice %></p>
   <% end %>
 
-  <h1 class="font-bold text-4xl">Showing room</h1>
+  <turbo-frame id="room">
+    <h1 class="font-bold text-4xl">Showing room</h1>
 
-  <%= render @room %>
+    <%= render @room %>
 
-  <%= link_to "Edit this room",
-  edit_room_path(@room),
-  class:
-    "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-  <%= link_to "Back to rooms",
-  rooms_path,
-  class:
-    "w-full sm:w-auto text-center mt-2 sm:mt-0 sm:ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-  <%= button_to "Destroy this room",
-  @room,
-  method: :delete,
-  form_class: "sm:inline-block mt-2 sm:mt-0 sm:ml-2",
-  class:
-    "w-full rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 font-medium cursor-pointer",
-  data: {
-    turbo_confirm: "Are you sure?",
-  } %>
+    <%= link_to "编辑房间",
+    edit_room_path(@room),
+    class:
+      "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
+    <%= link_to "返回房间",
+    rooms_path,
+    "data-turbo-frame": "_top",
+    class:
+      "w-full sm:w-auto text-center mt-2 sm:mt-0 sm:ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
+    <div class="inline-block">
+      <%= button_to "Destroy this room",
+      @room,
+      method: :delete,
+      form_class: "sm:inline-block mt-2 sm:mt-0 sm:ml-2",
+      class:
+        "w-full rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 font-medium cursor-pointer",
+      data: {
+        turbo_confirm: "Are you sure?",
+      } %>
+    </div>
+  </turbo-frame>
 
-  <div>
+  <div class="mt-5 mb-5" id="messages">
     <%= render @room.messages %>
   </div>
 
   <div>
-    <%= link_to "新消息", new_room_message_path(@room) %>
+    <turbo-frame id="new_message" src="<%= @room.id %>/messages/new" target="_top"></turbo-frame>
   </div>
+
 </div>

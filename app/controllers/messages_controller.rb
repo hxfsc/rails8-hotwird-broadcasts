@@ -6,7 +6,11 @@ class MessagesController < ApplicationController
 
   def create
     @message = @room.messages.create! message_params
-    redirect_to @room
+
+    respond_to do |f|
+      f.turbo_stream
+      f.html { redirect_to @room }
+    end
   end
 
 

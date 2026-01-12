@@ -2,12 +2,14 @@
   <h1 class="font-bold text-4xl">新消息</h1>
 
   <div>
-    <%= form_with model: [@message.room, @message] do |f| %>
-      <div>
-        <%= f.text_field :content %>
-        <%= f.submit "发送" %>
-      </div>
-    <% end %>
+    <turbo-frame id="new_message">
+      <%= form_with model: [@message.room, @message] do |f| %>
+        <div>
+          <%= f.text_field :content %>
+          <%= f.submit "发送" %>
+        </div>
+      <% end %>
+    </turbo-frame>
   </div>
 
   <%= link_to "返回", @message.room %>
