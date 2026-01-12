@@ -1,16 +1,16 @@
 <% content_for :title, "Editing room" %>
 
 <div class="md:w-2/3 w-full">
-  <h1 class="font-bold text-4xl">Editing room</h1>
+  <h1 class="font-bold text-4xl">编辑房间</h1>
   <turbo-frame id="room">
     <%= render "form", room: @room %>
   </turbo-frame>
 
-  <%= link_to "Show this room",
+  <%= link_to "显示房间",
   @room,
   class:
     "w-full sm:w-auto text-center mt-2 sm:mt-0 sm:ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-  <%= link_to "Back to rooms",
+  <%= link_to "返回房间",
   rooms_path,
   class:
     "w-full sm:w-auto text-center mt-2 sm:mt-0 sm:ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
